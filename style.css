@@ -1,0 +1,298 @@
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: #080d10;
+    color: #e4ded1;
+    font: 16px/1.6 Georgia, serif;
+    min-height: 100dvh
+}
+
+#back,
+#shade {
+    position: fixed;
+    inset: 0;
+    z-index: -2
+}
+
+#back {
+    background-size: cover;
+    background-position: center;
+    transition: background-image .7s, transform .3s
+}
+
+#shade {
+    z-index: -1;
+    background: linear-gradient(90deg, #080d10e8, #080d1044), linear-gradient(0deg, #080d10cc, transparent 40%)
+}
+
+header,
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 5vw;
+    font: 11px/1.5 Arial, sans-serif;
+    letter-spacing: .18em;
+    color: #c5aa80
+}
+
+header small {
+    font-size: 11px
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #080d10b0
+}
+
+main {
+    min-height: 75vh;
+    padding: 7vh 8vw 100px;
+    animation: appear .8s both;
+    max-width: 1300px;
+    margin: auto
+}
+
+h1 {
+    font-weight: 400;
+    font-size: clamp(42px, 7vw, 100px);
+    line-height: 1.03;
+    margin: 18px 0;
+    letter-spacing: -.045em
+}
+
+h2 {
+    font-weight: 400;
+    font-size: clamp(25px, 4vw, 46px)
+}
+
+p {
+    max-width: 540px;
+    color: #d0c9bb
+}
+
+em,
+.eyebrow {
+    color: #c5aa80
+}
+
+.eyebrow {
+    font: 11px Arial;
+    letter-spacing: .25em
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: #101d20b8;
+    border: 1px solid #a58e6866;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: background .3s, transform .3s
+}
+
+button:hover,
+button:focus-visible {
+    background: #63523d;
+    outline: 2px solid #d5b77e
+}
+
+button:disabled {
+    opacity: .35;
+    cursor: default
+}
+
+.door {
+    display: block;
+    margin: 30px 0 0 auto;
+    width: min(240px, 65vw);
+    height: 240px;
+    background: #101a1b99;
+    touch-action: none
+}
+
+.door.holding {
+    box-shadow: 0 0 80px #c5aa80;
+    animation: hold 1.5s linear
+}
+
+.words,
+.objects,
+.choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 28px 0
+}
+
+.words button {
+    font-size: 26px;
+    min-width: 130px
+}
+
+.panel {
+    background: #10191ce0;
+    border: 1px solid #a58e6855;
+    padding: 24px;
+    max-width: 650px;
+    backdrop-filter: blur(12px)
+}
+
+.reflection {
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #8aa39a66;
+    background: #162a3066;
+    touch-action: pan-y;
+    transition: transform .2s
+}
+
+.reflection strong {
+    font-size: clamp(25px, 5vw, 56px);
+    font-weight: 400
+}
+
+.selected {
+    background: #6b5942
+}
+
+.drop {
+    min-height: 170px;
+    border: 1px dashed #c5aa80;
+    display: grid;
+    place-items: center;
+    padding: 25px;
+    transition: background .4s
+}
+
+.fragment {
+    animation: float 4s ease-in-out infinite
+}
+
+.fragment:nth-child(2n) {
+    animation-delay: -2s
+}
+
+canvas {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px 0;
+    border: 1px solid #a58e6866
+}
+
+.scratch {
+    touch-action: none;
+    cursor: crosshair
+}
+
+.hidden {
+    display: none
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-7px)
+    }
+}
+
+@keyframes hold {
+    from {
+        background: #101a1b
+    }
+
+    to {
+        background: #a58e68
+    }
+}
+
+@media(max-width:600px) {
+
+    header,
+    footer {
+        padding: 14px 5vw;
+        letter-spacing: .08em
+    }
+
+    header small {
+        display: none
+    }
+
+    main {
+        padding: 5vh 6vw 100px
+    }
+
+    .door {
+        height: 170px
+    }
+
+    .words button {
+        min-width: 100px
+    }
+
+    .panel {
+        padding: 16px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important
+    }
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0
+}
+
+.header-controls button {
+    padding: 8px 12px;
+    font-size: 11px;
+    letter-spacing: .06em
+}
+
+#musicToggle[aria-pressed="true"] {
+    color: #e4ded1;
+    border-color: #b99a6b
+}
+
+@media(max-width:600px) {
+    .header-controls {
+        gap: 5px
+    }
+
+    .header-controls button {
+        padding: 7px 8px;
+        font-size: 10px
+    }
+
+    header>span {
+        max-width: 42%
+    }
+}

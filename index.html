@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>The Untranslatable Self</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="back"></div>
+    <div id="shade"></div>
+    <header><span>THE UNTRANSLATABLE SELF <small> / 无法被翻译的自己</small></span>
+        <div class="header-controls"><button id="musicToggle" aria-pressed="true"
+                aria-label="Turn background music off">Sound on</button><button id="help">Instructions</button></div>
+    </header>
+    <main id="stage" aria-live="polite"></main>
+    <footer><span id="progress"></span><span id="collection"></span></footer><audio id="backgroundMusic" autoplay loop
+        preload="auto" src="assets/after-the-rain.mp3"></audio>
+    <script src="script.js"></script>
+</body>
+
+</html>
